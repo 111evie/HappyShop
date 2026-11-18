@@ -1,6 +1,6 @@
 package ci553.happyshop.catalogue;
 
-import java.util.Collections;
+import java.util.Comparator;
 
 public class OrganizedTrolley extends Trolley {
 
@@ -32,8 +32,16 @@ public class OrganizedTrolley extends Trolley {
             );
             super.addProduct(copy);
         }
-        // Keep products sorted by id for better ordering
-        Collections.sort(getProducts());
+        //better sorting by just calling a method reference
+        sortById();
+    }
+    // sorts by id using new comparator method
+    public void sortById() {
+        getProducts().sort(Comparator.comparing(Product::getProductId));
+    }
+    // can also sort by price too for better customer experience
+    public void sortByPrice() {
+        getProducts().sort(Comparator.comparing(Product::getUnitPrice));
     }
 }
 
