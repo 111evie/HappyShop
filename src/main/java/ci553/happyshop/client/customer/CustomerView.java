@@ -39,6 +39,8 @@ public class CustomerView  {
                          // for user input on the search page.
                          // Optional extension: made accessible so it can be accessed by CustomerModel
 
+    ComboBox<String> paymentMethod; //new field for picking method of payment
+
     //four UI controls needs updating when program going on
     private ImageView ivProduct; //image area in searchPage
     private Label lbProductText;//product text info in searchPage
@@ -142,11 +144,21 @@ public class CustomerView  {
         btnCheckout.setOnAction(this::buttonClicked);
         btnCheckout.setStyle(UIStyle.buttonStyle);
 
+        // new dropdown added for picking payment method
+        Label payment = new Label("Payment:");
+        payment.setStyle(UIStyle.labelStyle);
+        paymentMethod = new ComboBox<>();
+        paymentMethod.getItems().addAll("Card", "Cash");
+        paymentMethod.setValue("Card");
+        paymentMethod.setStyle(UIStyle.comboBoxStyle);
+        HBox hbPayment = new HBox(10, payment, paymentMethod);
+        hbPayment.setAlignment(Pos.CENTER);
+
         HBox hbBtns = new HBox(10, btnCancel,btnCheckout);
         hbBtns.setStyle("-fx-padding: 15px;");
         hbBtns.setAlignment(Pos.CENTER);
 
-        vbTrolleyPage = new VBox(15, laPageTitle, taTrolley, hbBtns);
+        vbTrolleyPage = new VBox(15, laPageTitle, taTrolley, hbPayment, hbBtns);
         vbTrolleyPage.setPrefWidth(COLUMN_WIDTH);
         vbTrolleyPage.setAlignment(Pos.TOP_CENTER);
         vbTrolleyPage.setStyle("-fx-padding: 15px;");

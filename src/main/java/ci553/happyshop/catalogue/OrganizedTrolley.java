@@ -33,7 +33,9 @@ public class OrganizedTrolley extends Trolley {
             super.addProduct(copy);
         }
         //better sorting by just calling a method reference
+        //if wanting to sort by ID instead of price, comment out the sortByPrice method !
         sortById();
+        sortByPrice();
     }
     // sorts by id using new comparator method
     public void sortById() {

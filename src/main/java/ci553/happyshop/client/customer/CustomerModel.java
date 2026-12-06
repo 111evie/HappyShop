@@ -118,7 +118,21 @@ public class CustomerModel {
     }
 
     public void checkOut()  {
+
+        // catches instances where orders below £5 are checked out and asks for cash
         if(!trolley.getProducts().isEmpty()){
+            String paymentMethod = (cusView != null && cusView.paymentMethod != null)
+                    ? cusView.paymentMethod.getValue()
+                    : "Card";
+
+            try {
+                double total = calculateTrolleyTotal();
+                validatePayment(total, paymentMethod);
+            } catch (cashPayment e) {
+                searchResultProductText = e.getMessage();
+                updateView();
+                return;
+            }
             // Group the products in the trolley by productId to optimize stock checking
             // Check the database for sufficient stock for all products in the trolley.
             // If any products are insufficient, the update will be rolled back.
@@ -181,6 +195,19 @@ public class CustomerModel {
             System.out.println("Your trolley is empty");
         }
         updateView();
+    }
+    double calculateTrolleyTotal() {
+        double total = 0;
+        for (Product p : trolley.getProducts()) {
+            total += p.getUnitPrice() * p.getOrderedQuantity();
+        }
+        return total;
+    }
+
+    void validatePayment(double total, String paymentMethod) throws cashPayment {
+        if (total < 5.00 && !"Cash".equalsIgnoreCase(paymentMethod)) {
+            throw new cashPayment("Orders under £5.00 can only be paid by Cash.");
+        }
     }
 
     /**
