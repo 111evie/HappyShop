@@ -1,0 +1,13 @@
+Order ID: 13 
+State: COLLECTED
+OrderedDateTime: 2026-12-06 12:39:29 
+ProgressingDateTime: 2026-12-06 12:40:16
+CollectedDateTime: 2026-12-06 12:40:26
+Items:
+ 0002    DAB Radio          ( 1) £  29.99
+ 0003    Toaster            ( 2) £  39.98
+ 0005    Digital Camera     ( 1) £  89.99
+ 0008    USB2 Drive         ( 2) £  15.98
+--------------------------------------------
+ Total                               £ 175.94
+

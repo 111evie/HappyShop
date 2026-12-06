@@ -1,0 +1,11 @@
+Order ID: 10 
+State: COLLECTED
+OrderedDateTime: 2026-11-04 16:32:34 
+ProgressingDateTime: 2026-12-06 12:37:50
+CollectedDateTime: 2026-12-06 12:37:50
+Items:
+ 0001    40 inch TV         ( 5) £1345.00
+ 0002    DAB Radio          (56) £1679.44
+--------------------------------------------
+ Total                               £3024.44
+

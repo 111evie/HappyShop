@@ -1,0 +1,10 @@
+Order ID: 5 
+State: COLLECTED
+OrderedDateTime: 2026-11-04 16:31:11 
+ProgressingDateTime: 2026-12-06 12:37:43
+CollectedDateTime: 2026-12-06 12:37:47
+Items:
+ 0001    40 inch TV         (36) £9684.00
+--------------------------------------------
+ Total                               £9684.00
+
